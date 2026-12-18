@@ -633,6 +633,73 @@ export type Database = {
         }
         Relationships: []
       }
+      khata_entry_customers: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          phone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      khata_entry_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          customer_id: string
+          date: string
+          description: string | null
+          id: string
+          type: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          customer_id: string
+          date?: string
+          description?: string | null
+          id?: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          customer_id?: string
+          date?: string
+          description?: string | null
+          id?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "khata_entry_transactions_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "khata_entry_customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       khata_transactions: {
         Row: {
           amount: number
